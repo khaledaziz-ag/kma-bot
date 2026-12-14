@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khaled Aziz — systems &amp; agents</title>
+<meta name="description" content="Khaled Aziz — building long-running agent systems, self-hosted infrastructure and design tooling.">
+<style>
+  :root{
+    --paper:#0E0F11; --ink:#EDEDEA; --dim:#8C8F94; --line:#23262A; --accent:#7FD1AE;
+    --sans:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);
+       -webkit-font-smoothing:antialiased}
+  main{max-width:720px;margin:0 auto;padding:88px 28px 96px}
+  .kicker{font:12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 0;font-weight:650}
+  .lede{font-size:19px;color:var(--dim);margin:22px 0 0;max-width:56ch}
+  h2{font:12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+     margin:64px 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  p{margin:0 0 18px;max-width:60ch}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid #3a3f45}
+  a:hover{border-color:var(--accent);color:var(--accent)}
+  ul.work{list-style:none;margin:0;padding:0}
+  ul.work li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;
+             border-bottom:1px solid var(--line)}
+  ul.work li:last-child{border-bottom:0}
+  ul.work .yr{font:12px/1.6 var(--mono);color:var(--dim);letter-spacing:.04em}
+  ul.work h3{margin:0 0 6px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+  ul.work p{margin:0;color:var(--dim);font-size:15px}
+  footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);
+         font:13px/1.6 var(--mono);color:var(--dim);display:flex;gap:18px;flex-wrap:wrap}
+  @media(max-width:560px){ul.work li{grid-template-columns:1fr;gap:6px}main{padding-top:56px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">kma · personal</div>
+  <h1>Khaled Aziz</h1>
+  <p class="lede">I build long-running agent systems and the plumbing under them — orchestration,
+     memory, verification gates, and the self-hosted boxes they run on.</p>
+
+  <h2>Selected work</h2>
+  <ul class="work">
+    <li>
+      <span class="yr">agent runtime</span>
+      <div>
+        <h3>Multi-profile agent fleet</h3>
+        <p>A Hermes-based assistant deployment running 19 specialised profiles on self-hosted
+           infrastructure, with per-seat tool scopes, cron budgeting and fault-only alerting.</p>
+      </div>
+    </li>
+    <li>
+      <span class="yr">design corpus</span>
+      <div>
+        <h3>UI corpus &amp; gallery</h3>
+        <p>A 69k-item index of real interface work — components, palettes, prompts and full design
+           systems — browsable through a Rust portal and a static studio front-end.</p>
+      </div>
+    </li>
+    <li>
+      <span class="yr">infrastructure</span>
+      <div>
+        <h3>Fleet operations</h3>
+        <p>Backup, monitoring and deployment tooling across a small estate of ARM and x86 nodes:
+           Kopia repositories, Komodo-managed stacks, tailnet-only services.</p>
+      </div>
+    </li>
+    <li>
+      <span class="yr">tooling</span>
+      <div>
+        <h3>Recovery &amp; bench automation</h3>
+        <p>Bootable rescue media, headless browser benches and reproducible measurement scripts
+           for model and runtime comparisons.</p>
+      </div>
+    </li>
+  </ul>
+
+  <h2>Elsewhere</h2>
+  <p>Code and experiments live on <a href="https://github.com/khaledaziz-ag">GitHub</a>.
+     For anything else: <a href="mailto:khaled.aziz.agent@gmail.com">khaled.aziz.agent@gmail.com</a>.</p>
+
+  <footer>
+    <span>kma.is-a.dev</span>
+    <span>kma.is-a.bot</span>
+    <span>© <span id="y">2026</span></span>
+  </footer>
+</main>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
