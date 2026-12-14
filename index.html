@@ -3,91 +3,340 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Khaled Aziz — systems &amp; agents</title>
-<meta name="description" content="Khaled Aziz — building long-running agent systems, self-hosted infrastructure and design tooling.">
+<title>KMA — systems &amp; agents</title>
+<meta name="description" content="KMA — an independent engineering practice building agent systems, design corpora and the infrastructure under them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#0E0F11; --ink:#EDEDEA; --dim:#8C8F94; --line:#23262A; --accent:#7FD1AE;
-    --sans:system-ui,-apple-system,"Segoe UI",Inter,sans-serif;
-    --mono:ui-monospace,SFMono-Regular,"JetBrains Mono",Menlo,monospace;
+    --paper:#F3EDE4; --paper-2:#EAE2D6; --ink:#0B0705; --ink-soft:#3A322C;
+    --ember:#B44E1B; --ember-2:#E39A5F; --line:rgba(11,7,5,.16); --line-soft:rgba(11,7,5,.09);
+    --cream:#F3EDE4;
+    --serif:"Instrument Serif",Georgia,serif;
+    --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --pad:clamp(20px,4vw,56px); --maxw:1360px;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 var(--sans);
-       -webkit-font-smoothing:antialiased}
-  main{max-width:720px;margin:0 auto;padding:88px 28px 96px}
-  .kicker{font:12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-  h1{font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 0;font-weight:650}
-  .lede{font-size:19px;color:var(--dim);margin:22px 0 0;max-width:56ch}
-  h2{font:12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
-     margin:64px 0 20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-  p{margin:0 0 18px;max-width:60ch}
-  a{color:var(--ink);text-decoration:none;border-bottom:1px solid #3a3f45}
-  a:hover{border-color:var(--accent);color:var(--accent)}
-  ul.work{list-style:none;margin:0;padding:0}
-  ul.work li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;
-             border-bottom:1px solid var(--line)}
-  ul.work li:last-child{border-bottom:0}
-  ul.work .yr{font:12px/1.6 var(--mono);color:var(--dim);letter-spacing:.04em}
-  ul.work h3{margin:0 0 6px;font-size:17px;font-weight:600;letter-spacing:-.01em}
-  ul.work p{margin:0;color:var(--dim);font-size:15px}
-  footer{margin-top:72px;padding-top:22px;border-top:1px solid var(--line);
-         font:13px/1.6 var(--mono);color:var(--dim);display:flex;gap:18px;flex-wrap:wrap}
-  @media(max-width:560px){ul.work li{grid-template-columns:1fr;gap:6px}main{padding-top:56px}}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);
+       -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  ::selection{background:var(--ember);color:var(--cream)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--pad)}
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+  /* top bar */
+  header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
+         backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--mono);font-weight:500;letter-spacing:.38em;font-size:13px}
+  nav{display:flex;gap:26px;align-items:center}
+  nav a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+        padding:6px 0;border-bottom:1px solid transparent}
+  nav a:hover{color:var(--ink);border-color:var(--ember)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:-22% -8% auto -8%;height:110%;
+    background:
+      radial-gradient(46% 44% at 64% 26%, rgba(227,154,95,.42), transparent 66%),
+      radial-gradient(38% 38% at 30% 58%, rgba(196,92,44,.20), transparent 70%),
+      radial-gradient(34% 34% at 84% 70%, rgba(180,78,27,.14), transparent 72%);
+    filter:blur(42px);pointer-events:none}
+  .hero-in{position:relative;padding:clamp(28px,5vw,56px) 0 clamp(20px,3vw,34px)}
+  .hero-meta{display:flex;justify-content:space-between;gap:20px;color:var(--ink-soft)}
+  .wordmark{font-family:var(--serif);font-weight:400;line-height:.78;letter-spacing:-.04em;
+    font-size:clamp(76px,37vw,700px);margin:clamp(6px,2vw,18px) 0 0;text-align:center}
+  .wordmark em{font-style:italic;color:var(--ember)}
+  .hero-sub{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,64px);
+    align-items:end;margin-top:clamp(18px,3vw,30px);padding-top:22px;border-top:1px solid var(--line)}
+  .hero-sub p{margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.45;max-width:34ch;color:var(--ink)}
+  .hero-sub .facts{display:grid;gap:10px;justify-items:end;text-align:right;color:var(--ink-soft)}
+  .facts b{display:block;font:500 13px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+
+  /* ticker */
+  .ticker{border-bottom:1px solid var(--line);overflow:hidden;background:var(--paper-2)}
+  .ticker-in{display:flex;gap:0;width:max-content;animation:slide 46s linear infinite}
+  .ticker span{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+    padding:13px 26px;border-right:1px solid var(--line-soft);white-space:nowrap;color:var(--ink-soft)}
+  .ticker span b{color:var(--ember);font-weight:500}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.ticker-in{animation:none}}
+
+  /* section frame */
+  section{padding:clamp(56px,8vw,104px) 0;border-bottom:1px solid var(--line)}
+  .shead{display:grid;grid-template-columns:96px 1fr auto;gap:18px;align-items:baseline;margin-bottom:clamp(28px,4vw,48px)}
+  .shead .no{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--ember)}
+  .shead h2{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.02em;
+    font-size:clamp(34px,4.6vw,60px);line-height:1}
+  .shead .note{color:var(--ink-soft);font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+  /* work rows */
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:60px 1.05fr 1.5fr auto;gap:clamp(14px,3vw,40px);
+    padding:clamp(20px,2.6vw,30px) 0;border-bottom:1px solid var(--line);align-items:start;
+    transition:background .18s ease}
+  .row:hover{background:linear-gradient(90deg,rgba(227,154,95,.16),transparent 70%)}
+  .row .idx{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--ink-soft);padding-top:6px}
+  .row h3{margin:0;font:500 clamp(19px,2vw,24px)/1.25 var(--sans);letter-spacing:-.015em}
+  .row p{margin:6px 0 0;color:var(--ink-soft);font-size:15px;max-width:52ch}
+  .row .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:280px;padding-top:6px}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink-soft);white-space:nowrap}
+  .row .yr{font-family:var(--mono);font-size:11px;color:var(--ink-soft);padding-top:7px}
+
+  /* capability grid */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .cap{padding:clamp(20px,2.4vw,30px) clamp(16px,2vw,26px) clamp(24px,3vw,38px) 0;border-right:1px solid var(--line)}
+  .cap:last-child{border-right:0;padding-right:0}
+  .cap .k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ember);margin-bottom:14px}
+  .cap h3{margin:0 0 10px;font:500 18px/1.3 var(--sans);letter-spacing:-.01em}
+  .cap p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink-soft)}
+  .cap ul{margin:12px 0 0;padding:0;list-style:none}
+  .cap li{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink-soft);padding:5px 0;
+    border-top:1px dotted var(--line)}
+
+  /* numbers band */
+  .band{background:var(--ink);color:var(--cream);border-bottom:1px solid var(--ink)}
+  .band .wrap{padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(48px,6vw,84px)}
+  .band .shead h2{color:var(--cream)}
+  .band .shead .note{color:rgba(243,237,228,.6)}
+  .band .shead .no{color:var(--ember-2)}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(243,237,228,.18)}
+  .stat{display:flex;flex-direction:column;padding:clamp(20px,2.6vw,32px) 20px clamp(20px,2.6vw,32px) 0;
+    border-right:1px solid rgba(243,237,228,.18)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(38px,4.4vw,62px);
+    line-height:.95;letter-spacing:-.02em}
+  .stat span{display:block;margin-top:auto;padding-top:14px;min-height:3.4em;font-family:var(--mono);
+    font-size:10.5px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,237,228,.66)}
+
+  /* principles */
+  .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px)}
+  .pr{border-top:1px solid var(--line);padding-top:18px}
+  .pr .k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--ember);margin-bottom:12px}
+  .pr h3{margin:0 0 8px;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.01em}
+  .pr p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.6}
+
+  /* footer */
+  footer{padding:clamp(40px,5vw,64px) 0 clamp(36px,4vw,52px);background:var(--paper);border-bottom:1px solid var(--ink)}
+  .foot{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .foot .big{font-family:var(--serif);font-size:clamp(56px,9vw,120px);line-height:.8;letter-spacing:-.03em}
+  .foot .big em{font-style:italic;color:var(--ember)}
+  .foot .links{display:grid;gap:8px;justify-items:end;text-align:right;color:var(--ink-soft)}
+  .foot .links a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    border-bottom:1px solid var(--line);padding-bottom:2px}
+  .foot .links a:hover{color:var(--ember);border-color:var(--ember)}
+  .colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line-soft);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+
+  @media(max-width:900px){
+    .hero-meta{flex-direction:column;align-items:flex-start;gap:4px}
+    .hero-sub{grid-template-columns:1fr}
+    .hero-sub .facts{justify-items:start;text-align:left}
+    .shead{grid-template-columns:60px 1fr}
+    .shead .note{display:none}
+    .row{grid-template-columns:40px 1fr;row-gap:10px}
+    .row .tags{grid-column:2;justify-content:flex-start;max-width:none}
+    .row .yr{grid-column:2;padding-top:0}
+    .grid4{grid-template-columns:repeat(2,1fr)}
+    .cap{border-right:0;border-bottom:1px solid var(--line);padding-right:0}
+    .cap:nth-child(odd){padding-right:20px;border-right:1px solid var(--line)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat{border-right:0;border-bottom:1px solid rgba(243,237,228,.18);padding-right:0}
+    .principles{grid-template-columns:1fr}
+    nav{gap:14px}
+    nav a:nth-child(2),nav a:nth-child(3){display:none}
+  }
 </style>
 </head>
 <body>
-<main>
-  <div class="kicker">kma · personal</div>
-  <h1>Khaled Aziz</h1>
-  <p class="lede">I build long-running agent systems and the plumbing under them — orchestration,
-     memory, verification gates, and the self-hosted boxes they run on.</p>
 
-  <h2>Selected work</h2>
-  <ul class="work">
-    <li>
-      <span class="yr">agent runtime</span>
-      <div>
-        <h3>Multi-profile agent fleet</h3>
-        <p>A Hermes-based assistant deployment running 19 specialised profiles on self-hosted
-           infrastructure, with per-seat tool scopes, cron budgeting and fault-only alerting.</p>
-      </div>
-    </li>
-    <li>
-      <span class="yr">design corpus</span>
-      <div>
-        <h3>UI corpus &amp; gallery</h3>
-        <p>A 69k-item index of real interface work — components, palettes, prompts and full design
-           systems — browsable through a Rust portal and a static studio front-end.</p>
-      </div>
-    </li>
-    <li>
-      <span class="yr">infrastructure</span>
-      <div>
-        <h3>Fleet operations</h3>
-        <p>Backup, monitoring and deployment tooling across a small estate of ARM and x86 nodes:
-           Kopia repositories, Komodo-managed stacks, tailnet-only services.</p>
-      </div>
-    </li>
-    <li>
-      <span class="yr">tooling</span>
-      <div>
-        <h3>Recovery &amp; bench automation</h3>
-        <p>Bootable rescue media, headless browser benches and reproducible measurement scripts
-           for model and runtime comparisons.</p>
-      </div>
-    </li>
-  </ul>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">K&nbsp;M&nbsp;A</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#capability">Capability</a>
+      <a href="#numbers">Numbers</a>
+      <a href="https://github.com/khaledaziz-ag">GitHub&nbsp;&#8599;</a>
+    </nav>
+  </div>
+</header>
 
-  <h2>Elsewhere</h2>
-  <p>Code and experiments live on <a href="https://github.com/khaledaziz-ag">GitHub</a>.
-     For anything else: <a href="mailto:khaled.aziz.agent@gmail.com">khaled.aziz.agent@gmail.com</a>.</p>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-meta mono">
+        <span>Independent engineering practice</span>
+        <span>Kuwait &middot; UTC+3</span>
+      </div>
+      <h1 class="wordmark">K<em>M</em>A</h1>
+      <div class="hero-sub">
+        <p>Agent systems, design corpora, and the infrastructure that keeps them honest &mdash; built to run for months, not demos.</p>
+        <div class="facts mono">
+          <span>Field<b>AI systems &middot; infrastructure</b></span>
+          <span>Operating since<b>2026</b></span>
+          <span>Status<b>Private / by referral</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <footer>
-    <span>kma.is-a.dev</span>
-    <span>kma.is-a.bot</span>
-    <span>© <span id="y">2026</span></span>
-  </footer>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-in">
+      <span>Agent runtimes <b>&middot;</b></span><span>Design corpora <b>&middot;</b></span><span>Fleet operations <b>&middot;</b></span>
+      <span>Recovery tooling <b>&middot;</b></span><span>Measurement benches <b>&middot;</b></span><span>Self-hosted infrastructure <b>&middot;</b></span>
+      <span>Agent runtimes <b>&middot;</b></span><span>Design corpora <b>&middot;</b></span><span>Fleet operations <b>&middot;</b></span>
+      <span>Recovery tooling <b>&middot;</b></span><span>Measurement benches <b>&middot;</b></span><span>Self-hosted infrastructure <b>&middot;</b></span>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="shead">
+        <span class="no">01 / Index</span>
+        <h2>Selected work</h2>
+        <span class="note">Five systems, 2026</span>
+      </div>
+      <div class="rows">
+
+        <article class="row">
+          <span class="idx">M&mdash;01</span>
+          <div><h3>Agent fleet runtime</h3>
+            <p>A multi-profile assistant deployment on self-hosted nodes: per-seat tool scopes, budgeted cron lanes, read-only memory boundaries and fault-only alerting. Designed to survive restarts, not to impress in a demo.</p></div>
+          <div class="tags"><span class="tag">orchestration</span><span class="tag">s6</span><span class="tag">scoping</span></div>
+          <span class="yr">2026</span>
+        </article>
+
+        <article class="row">
+          <span class="idx">M&mdash;02</span>
+          <div><h3>UI corpus &amp; gallery</h3>
+            <p>An index of 69,490 interface artifacts &mdash; components, palettes, typefaces, prompts and whole design systems &mdash; served through a Rust portal and a static studio, under a rule that no record renders an empty stage.</p></div>
+          <div class="tags"><span class="tag">Rust</span><span class="tag">SQLite/FTS</span><span class="tag">indexing</span></div>
+          <span class="yr">2026</span>
+        </article>
+
+        <article class="row">
+          <span class="idx">M&mdash;03</span>
+          <div><h3>Fleet operations</h3>
+            <p>Backup, monitoring and deployment tooling across a small estate of ARM and x86 nodes: six-hourly Kopia repositories with restore drills, Komodo-managed stacks, and services bound to a private tailnet.</p></div>
+          <div class="tags"><span class="tag">Kopia</span><span class="tag">Komodo</span><span class="tag">Tailscale</span></div>
+          <span class="yr">2026</span>
+        </article>
+
+        <article class="row">
+          <span class="idx">M&mdash;04</span>
+          <div><h3>Recovery &amp; bench automation</h3>
+            <p>Bootable rescue media built from vendor ISOs, headless browser benches for interface checks, and measurement scripts that compare runtimes under identical conditions instead of trusting published numbers.</p></div>
+          <div class="tags"><span class="tag">WinPE</span><span class="tag">UEFI</span><span class="tag">benchmarks</span></div>
+          <span class="yr">2026</span>
+        </article>
+
+        <article class="row">
+          <span class="idx">M&mdash;05</span>
+          <div><h3>Proxy pool</h3>
+            <p>A self-hosted proxy layer: scraper, validator, pool and rotator with lane stickiness, so long-running collection jobs keep a stable identity while the pool underneath churns.</p></div>
+          <div class="tags"><span class="tag">networking</span><span class="tag">collection</span></div>
+          <span class="yr">2026</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="capability">
+    <div class="wrap">
+      <div class="shead">
+        <span class="no">02 / Capability</span>
+        <h2>What I build</h2>
+        <span class="note">Four practices</span>
+      </div>
+      <div class="grid4">
+        <div class="cap">
+          <div class="k">A</div>
+          <h3>Agent systems</h3>
+          <p>Long-running assistants that hold state across sessions and fail loudly instead of silently.</p>
+          <ul><li>Profile &amp; seat isolation</li><li>Tool scopes</li><li>Cron budgeting</li><li>Memory curation</li></ul>
+        </div>
+        <div class="cap">
+          <div class="k">B</div>
+          <h3>Data &amp; indexing</h3>
+          <p>Corpora that stay queryable at tens of thousands of records without a search cluster.</p>
+          <ul><li>SQLite + FTS5</li><li>Deterministic builds</li><li>Coverage auditing</li><li>Static front-ends</li></ul>
+        </div>
+        <div class="cap">
+          <div class="k">C</div>
+          <h3>Infrastructure</h3>
+          <p>Small estates run like production: backups that restore, deploys that roll back.</p>
+          <ul><li>Docker &amp; compose stacks</li><li>Kopia repositories</li><li>Monitoring &amp; alerting</li><li>Tailnet-only services</li></ul>
+        </div>
+        <div class="cap">
+          <div class="k">D</div>
+          <h3>Tooling</h3>
+          <p>Purpose-built utilities where a vendor product would add cost without removing work.</p>
+          <ul><li>Rescue media</li><li>Browser automation</li><li>Bench harnesses</li><li>CLI plumbing</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="numbers">
+    <div class="wrap">
+      <div class="shead">
+        <span class="no">03 / Scale</span>
+        <h2>By the numbers</h2>
+        <span class="note">Measured, not estimated</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>69,490</b><span>Interface items indexed</span></div>
+        <div class="stat"><b>19</b><span>Agent profiles live</span></div>
+        <div class="stat"><b>8</b><span>Hosts managed</span></div>
+        <div class="stat"><b>24</b><span>Registries mirrored</span></div>
+        <div class="stat"><b>6h</b><span>Backup interval</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <div class="shead">
+        <span class="no">04 / Method</span>
+        <h2>How it runs</h2>
+        <span class="note">Three rules</span>
+      </div>
+      <div class="principles">
+        <div class="pr"><div class="k">I</div><h3>Verify, then claim</h3>
+          <p>A screenshot, a hash or a diff &mdash; not a description. Anything shown as working has been exercised on the real system first.</p></div>
+        <div class="pr"><div class="k">II</div><h3>Own the copies</h3>
+          <p>Local mirrors outlive vendors. Assets, registries and sources are kept where they can be read after the upstream disappears.</p></div>
+        <div class="pr"><div class="k">III</div><h3>Signal only on fault</h3>
+          <p>No success receipts. Alerts exist to interrupt, so they fire when something breaks and stay quiet otherwise.</p></div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="big">K<em>M</em>A</div>
+      <div class="links">
+        <a href="https://github.com/khaledaziz-ag">github.com/khaledaziz-ag &#8599;</a>
+        <span class="mono">kma.is-a.dev</span>
+        <span class="mono">kma.is-a.bot</span>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>Static page &middot; no tracking</span>
+      <span>&copy; <span id="y">2026</span> KMA</span>
+    </div>
+  </div>
+</footer>
+
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>
