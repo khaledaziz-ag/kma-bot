@@ -55,9 +55,7 @@
   .facts b{display:block;font:500 13px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
 
   .ticker{border-bottom:1px solid var(--line);overflow:hidden;background:var(--paper-2)}
-  .ticker-mask{overflow:hidden;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);
-    mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+  .ticker-mask{overflow:hidden}
   .ticker-in{display:flex;gap:0;width:max-content;animation:slide 46s linear infinite}
   .ticker span{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
     padding:13px 26px;border-right:1px solid var(--line-soft);white-space:nowrap;color:var(--ink-soft)}
@@ -176,12 +174,14 @@
   </div>
 
   <div class="ticker" aria-hidden="true">
+    <div class="wrap">
     <div class="ticker-mask">
     <div class="ticker-in">
       <span>Technical discovery <b>&middot;</b></span><span>Reference architecture <b>&middot;</b></span><span>Proof of concept <b>&middot;</b></span>
       <span>Integration design <b>&middot;</b></span><span>Agent experiments <b>&middot;</b></span><span>Evaluation <b>&middot;</b></span>
       <span>Technical discovery <b>&middot;</b></span><span>Reference architecture <b>&middot;</b></span><span>Proof of concept <b>&middot;</b></span>
       <span>Integration design <b>&middot;</b></span><span>Agent experiments <b>&middot;</b></span><span>Evaluation <b>&middot;</b></span>
+    </div>
     </div>
     </div>
   </div>
