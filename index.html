@@ -43,7 +43,7 @@
       radial-gradient(38% 38% at 30% 58%, rgba(196,92,44,.20), transparent 70%),
       radial-gradient(34% 34% at 84% 70%, rgba(180,78,27,.14), transparent 72%);
     filter:blur(42px);pointer-events:none}
-  .hero-in{position:relative;padding:clamp(28px,5vw,56px) 0 clamp(20px,3vw,34px)}
+  .hero-in{position:relative;padding-top:clamp(28px,5vw,56px);padding-bottom:clamp(20px,3vw,34px)}
   .hero-meta{display:flex;justify-content:space-between;gap:20px;color:var(--ink-soft)}
   .wordmark{font-family:var(--serif);font-weight:400;line-height:.78;letter-spacing:-.04em;
     font-size:clamp(76px,37vw,700px);margin:clamp(6px,2vw,18px) 0 0;text-align:center}
@@ -117,6 +117,10 @@
   .colophon{margin-top:28px;padding-top:16px;border-top:1px solid var(--line-soft);
     display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+
+  @media(max-width:640px){
+    :root{--pad:24px}
+  }
 
   @media(max-width:900px){
     .hero-meta{flex-direction:column;align-items:flex-start;gap:4px}
